@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091d">
+<title>A Universe Just for You ♡</title>
+<style>
+:root{
+  --night:#080612;--purple:#4b286d;--lavender:#d9c3ff;
+  --soft:#f5edff;--muted:#c7b2df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--soft);
+  background:#080612;font-family:Georgia,"Times New Roman",serif;
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.universe{position:fixed;inset:0;overflow:hidden;z-index:0;background:
+  radial-gradient(ellipse at 51% 20%,rgba(132,83,166,.46),transparent 37%),
+  radial-gradient(ellipse at 75% 46%,rgba(76,42,116,.42),transparent 38%),
+  radial-gradient(ellipse at 27% 68%,rgba(79,53,132,.35),transparent 42%),
+  radial-gradient(ellipse at 50% 100%,rgba(47,29,83,.45),transparent 45%),
+  linear-gradient(155deg,#0a0717 0%,#211334 43%,#0b091a 100%);
+}
+.nebula{
+  position:absolute;inset:-18%;pointer-events:none;mix-blend-mode:screen;
+  filter:blur(28px);opacity:.58;transform:rotate(-13deg) scale(1.08);
+  background:
+    radial-gradient(ellipse at 24% 30%,rgba(147,95,185,.43),transparent 22%),
+    radial-gradient(ellipse at 51% 23%,rgba(191,139,208,.36),transparent 25%),
+    radial-gradient(ellipse at 73% 44%,rgba(111,74,164,.42),transparent 25%),
+    radial-gradient(ellipse at 42% 65%,rgba(117,83,174,.34),transparent 24%),
+    radial-gradient(ellipse at 82% 82%,rgba(100,65,145,.3),transparent 21%);
+  animation:nebulaDrift 38s ease-in-out infinite alternate;
+}
+.nebula::before,.nebula::after{
+  content:"";position:absolute;inset:0;border-radius:45%;
+  background:
+    repeating-radial-gradient(ellipse at 50% 50%,transparent 0 30px,rgba(203,169,235,.045) 34px,transparent 47px),
+    conic-gradient(from 35deg at 52% 46%,transparent 0 12%,rgba(174,125,210,.12) 17%,transparent 25%,rgba(104,81,167,.14) 34%,transparent 48%,rgba(204,163,228,.10) 56%,transparent 68%);
+  filter:blur(18px);animation:cloudFlow 55s linear infinite;
+}
+.nebula::after{transform:rotate(90deg) scale(1.12);opacity:.65;animation-direction:reverse}
+@keyframes nebulaDrift{from{transform:translate(-2%,-1%) rotate(-13deg) scale(1.05)}to{transform:translate(3%,2%) rotate(-4deg) scale(1.17)}}
+@keyframes cloudFlow{to{transform:rotate(360deg) scale(1.12)}}
+.haze{
+  position:absolute;inset:-10%;opacity:.24;filter:blur(45px);
+  background:linear-gradient(115deg,transparent 20%,rgba(185,143,214,.18) 36%,transparent 48%,rgba(95,78,157,.2) 65%,transparent 79%);
+  animation:hazeMove 24s ease-in-out infinite alternate;
+}
+@keyframes hazeMove{to{transform:translate(5%,3%) rotate(8deg);opacity:.4}}
+.moon{
+  position:absolute;top:9%;left:50%;transform:translateX(-50%);
+  width:clamp(100px,18vw,190px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 33% 27%,rgba(255,255,255,.98),rgba(238,220,255,.96) 30%,rgba(198,166,223,.96) 68%,rgba(124,93,153,.95) 100%);
+  box-shadow:0 0 25px 7px rgba(224,192,255,.32),0 0 95px 28px rgba(171,119,219,.28),0 0 180px 65px rgba(126,78,174,.18);
+  overflow:hidden;animation:moonGlow 7s ease-in-out infinite alternate;
+}
+.moon::before{
+  content:"";position:absolute;inset:0;border-radius:50%;opacity:.42;
+  background:
+    radial-gradient(ellipse at 28% 37%,#9076a7 0 5%,transparent 6%),
+    radial-gradient(ellipse at 64% 24%,#9277a7 0 4%,transparent 5%),
+    radial-gradient(ellipse at 72% 62%,#8b719f 0 7%,transparent 8%),
+    radial-gradient(ellipse at 43% 72%,#a185b7 0 8%,transparent 9%),
+    radial-gradient(ellipse at 22% 72%,#a98abb 0 4%,transparent 5%),
+    radial-gradient(ellipse at 52% 45%,rgba(255,255,255,.6),transparent 35%);
+  filter:blur(2px);
+}
+.moon::after{content:"";position:absolute;inset:-3px;border-radius:50%;box-shadow:inset -15px -8px 25px rgba(49,30,70,.28),inset 8px 8px 18px rgba(255,255,255,.28)}
+@keyframes moonGlow{to{box-shadow:0 0 35px 10px rgba(224,192,255,.42),0 0 115px 38px rgba(171,119,219,.34),0 0 200px 75px rgba(126,78,174,.22)}}
+.constellation{position:absolute;left:8%;top:34%;width:clamp(105px,18vw,190px);opacity:.55}
+.constellation svg{width:100%;height:auto;overflow:visible}
+.constellation line{stroke:#e0caff;stroke-width:1;stroke-dasharray:2 5;opacity:.65}
+.constellation circle{fill:#fff;filter:drop-shadow(0 0 5px #d4adff);animation:twinkle 3s ease-in-out infinite alternate}
+.constellation circle:nth-of-type(2n){animation-delay:-1.4s}
+@keyframes twinkle{to{opacity:.25}}
+main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:clamp(35px,8vh,85px) 18px 80px}
+.intro{margin:clamp(220px,43vh,430px) auto 0;text-align:center;max-width:760px;animation:fadeUp 2.2s ease both}
+.eyebrow{font:10px/1.8 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d4b7f4}
+h1{font-weight:400;font-size:clamp(30px,6vw,61px);line-height:1.12;margin:17px 0 12px;text-shadow:0 0 28px rgba(191,151,255,.5)}
+.subtitle{font-style:italic;color:#e0d1f0;font-size:clamp(14px,2.5vw,18px)}
+.scrollhint{margin-top:28px;color:#cdb8e4;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;animation:hintPulse 2.6s infinite}
+@keyframes hintPulse{50%{opacity:.35}}
+.poem-wrap{width:min(790px,100%);margin:clamp(65px,12vh,120px) auto 30px;opacity:0;transform:translateY(24px);transition:opacity 2s ease,transform 2s ease}
+.poem-wrap.visible{opacity:1;transform:translateY(0)}
+.poem-card{
+  padding:clamp(24px,5vw,48px);border:1px solid rgba(225,202,255,.25);border-radius:22px;
+  background:linear-gradient(145deg,rgba(24,14,39,.76),rgba(13,9,27,.82));
+  backdrop-filter:blur(12px);box-shadow:0 20px 80px rgba(0,0,0,.38),inset 0 0 35px rgba(177,138,255,.06);
+  text-align:center;
+}
+.poem-title{font-size:clamp(21px,4vw,34px);font-weight:400;color:#eadbff;margin:0 0 12px;text-shadow:0 0 18px rgba(168,121,255,.4)}
+.song-credit{font:10px/1.7 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c6addf;margin-bottom:30px}
+.stanza{font-size:clamp(15px,2.4vw,19px);line-height:1.9;color:#f5edff;margin:0 auto 27px;opacity:0;transform:translateY(12px);transition:opacity 1.6s ease,transform 1.6s ease}
+.stanza.show{opacity:1;transform:translateY(0)}
+.stanza:last-child{margin-bottom:0}
+.signature{font-style:italic;color:#d4b8f5;margin-top:30px;font-size:16px;opacity:0;transition:opacity 2s ease}
+.signature.show{opacity:1}
+.music{
+  position:fixed;z-index:5;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;
+  padding:9px 13px;border:1px solid rgba(225,202,255,.3);border-radius:30px;
+  background:rgba(20,13,34,.88);backdrop-filter:blur(12px);color:#f5edff;
+  font:12px Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)
+}
+.music button{border:0;background:transparent;color:inherit;font-size:16px;cursor:pointer;width:30px;height:30px;border-radius:50%}
+.music button:focus-visible{outline:2px solid #d9c5ff}
+.equalizer{display:flex;align-items:center;gap:2px;height:17px}
+.equalizer i{display:block;width:2px;height:5px;background:#d0adff;border-radius:3px}
+.music.playing .equalizer i{animation:eq .7s ease-in-out infinite alternate}
+.music.playing .equalizer i:nth-child(2){animation-delay:-.3s}
+.music.playing .equalizer i:nth-child(3){animation-delay:-.5s}
+.music.playing .equalizer i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{to{height:16px}}
+#status{font-size:11px;color:#ddccef;max-width:130px}
+.tap-overlay{position:fixed;inset:0;z-index:8;display:none;place-items:center;background:rgba(7,5,15,.72);backdrop-filter:blur(5px);padding:25px;text-align:center}
+.tap-overlay.show{display:grid}
+.tap-box{max-width:340px;padding:30px;border:1px solid rgba(225,202,255,.35);border-radius:22px;background:rgba(25,16,42,.97);box-shadow:0 0 50px rgba(139,97,207,.2)}
+.tap-box p{line-height:1.6;color:#e8dcf6}
+.tap-box button{padding:12px 22px;border:1px solid rgba(225,202,255,.55);border-radius:30px;background:#8059b4;color:white;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+footer{margin-top:55px;color:#b5a0ce;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .moon{top:8%}.constellation{top:31%;left:3%}
+  .intro{margin-top:clamp(220px,43vh,370px)}
+  .poem-wrap{margin-top:60px}.poem-card{padding:25px 18px}
+  .stanza{line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="universe" aria-hidden="true">
+  <div class="nebula"></div><div class="haze"></div>
+  <div class="moon"></div>
+  <div class="constellation">
+    <svg viewBox="0 0 190 125">
+      <line x1="18" y1="70" x2="57" y2="24"/><line x1="57" y1="24" x2="98" y2="48"/>
+      <line x1="98" y1="48" x2="137" y2="17"/><line x1="98" y1="48" x2="151" y2="91"/>
+      <line x1="151" y1="91" x2="173" y2="57"/>
+      <circle cx="18" cy="70" r="3"/><circle cx="57" cy="24" r="3"/><circle cx="98" cy="48" r="3"/>
+      <circle cx="137" cy="17" r="3"/><circle cx="151" cy="91" r="3"/><circle cx="173" cy="57" r="3"/>
+    </svg>
+  </div>
+</div>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">a little universe, made for you</div>
+    <h1>Somewhere Among the Stars</h1>
+    <div class="subtitle">a little universe painted in the colors you love.</div>
+    <div class="scrollhint">stay a little · let the universe unfold</div>
+  </section>
+
+  <section class="poem-wrap" id="poem">
+    <div class="poem-card">
+      <h2 class="poem-title">An Art Gallery Could Never Be As Unique As You</h2>
+      <div class="song-credit">A poem beneath the same sky · song by mrld</div>
+      <p class="stanza">Sa bulwagan ng sining, sa gitna ng kariktan,<br>
+      Sa bawat obrang tangan ng dalubhasang isipan,<br>
+      Kahit pa ang mundo'y mag-alay ng walang hanggang karangyaan,<br>
+      Ikaw pa rin ang hahanapin, ang nanaising pagmasdan.</p>
+
+      <p class="stanza">Namasdan ko na ang langit sa tuwing dapithapon,<br>
+      At mga bituing nagbabantay sa katahimikan ng panahon,<br>
+      Ngunit sa iyong mga mata, sinta kong hirang,<br>
+      Natagpuan ko ang ganda na walang kapantay kailanman.</p>
+
+      <p class="stanza">Kung ang daigdig ay tanghalan ng mga obra,<br>
+      At bawat sulok nito'y hitik sa likhang dakila,<br>
+      Lalampasan ko ang lahat, gaano man kaganda,<br>
+      Upang sa iyong piling matagpuan ang ligaya.</p>
+
+      <p class="stanza">Sapagkat sa mundong hitik sa hiwaga't biyaya,<br>
+      Sa ilalim ng langit na saksi sa ating pagsinta,<br>
+      Walang likhang makapapantay sa iyong ganda,<br>
+      Ikaw ang aking obra maestra, ngayon at sa tuwina.</p>
+      <div class="signature" id="signature">for you, beneath a thousand stars ♡</div>
+    </div>
+  </section>
+  <footer>made of stardust · and a little love</footer>
+</main>
+
+<!-- Put the supplied MP3 in the same folder as this file and name it song.mp3. -->
+<audio id="song" src="music/song.mp3" preload="auto" loop></audio>
+
+<div class="music" id="musicBar">
+  <button id="toggle" aria-label="Play music">▶</button>
+  <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="status">music begins in 5s</span>
+</div>
+
+<div class="tap-overlay" id="tapOverlay">
+  <div class="tap-box">
+    <div style="font-size:28px;color:#d8c2ff">♫</div>
+    <p>Your song is ready.<br>Tap below to let it play.</p>
+    <button id="startMusic">PLAY OUR SONG</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Starfield and shooting-star animation.
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width = 0, height = 0, dpr = 1, stars = [], meteors = [], lastMeteor = 0;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(230, Math.floor(width * height / 4200));
+    stars = Array.from({length: count}, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.35 + .25,
+      opacity: Math.random() * .65 + .2,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * .0015 + .0004
+    }));
+  }
+
+  function createMeteor() {
+    const x = Math.random() * width * .9 + 15;
+    const y = Math.random() * height * .52 - 25;
+    meteors.push({
+      x, y, vx: Math.random() * 5 + 5, vy: Math.random() * 4 + 3,
+      length: Math.random() * 105 + 65, age: 0, life: Math.random() * 25 + 35
+    });
+  }
+
+  function render(time) {
+    ctx.clearRect(0, 0, width, height);
+
+    stars.forEach(star => {
+      const alpha = star.opacity * (.55 + .45 * Math.sin(time * star.speed + star.phase));
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(244,231,255,${alpha})`;
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      ctx.fill();
+      if (star.radius > 1.15) {
+        ctx.strokeStyle = `rgba(211,180,255,${alpha * .38})`;
+        ctx.lineWidth = .7;
+        ctx.beginPath();
+        ctx.moveTo(star.x - 4, star.y);
+        ctx.lineTo(star.x + 4, star.y);
+        ctx.moveTo(star.x, star.y - 4);
+        ctx.lineTo(star.x, star.y + 4);
+        ctx.stroke();
+      }
+    });
+
+    if (!reducedMotion && time - lastMeteor > 850 && Math.random() < .045) {
+      createMeteor();
+      lastMeteor = time;
+    }
+
+    meteors.forEach(meteor => {
+      meteor.x += meteor.vx;
+      meteor.y += meteor.vy;
+      meteor.age++;
+      const alpha = Math.max(0, 1 - meteor.age / meteor.life);
+      const gradient = ctx.createLinearGradient(
+        meteor.x - meteor.vx * meteor.length / 8,
+        meteor.y - meteor.vy * meteor.length / 8,
+        meteor.x, meteor.y
+      );
+      gradient.addColorStop(0, 'rgba(180,133,255,0)');
+      gradient.addColorStop(1, `rgba(250,239,255,${alpha})`);
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 2;
+      ctx.shadowBlur = 13;
+      ctx.shadowColor = '#b68aff';
+      ctx.beginPath();
+      ctx.moveTo(meteor.x - meteor.vx * meteor.length / 8,
+                 meteor.y - meteor.vy * meteor.length / 8);
+      ctx.lineTo(meteor.x, meteor.y);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,250,255,${alpha})`;
+      ctx.arc(meteor.x, meteor.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    meteors = meteors.filter(m => m.age < m.life && m.x < width + 100 && m.y < height + 100);
+    if (!reducedMotion) requestAnimationFrame(render);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(render);
+
+  // Music: attempt autoplay after 5 seconds. Some browsers require a user tap.
+  const audio = document.getElementById('song');
+  const musicBar = document.getElementById('musicBar');
+  const toggle = document.getElementById('toggle');
+  const status = document.getElementById('status');
+  const overlay = document.getElementById('tapOverlay');
+  let autoplayAttempted = false;
+
+  async function playMusic() {
+    try {
+      await audio.play();
+      musicBar.classList.add('playing');
+      toggle.textContent = 'Ⅱ';
+      toggle.setAttribute('aria-label', 'Pause music');
+      status.textContent = 'now playing';
+      overlay.classList.remove('show');
+    } catch (error) {
+      musicBar.classList.remove('playing');
+      toggle.textContent = '▶';
+      status.textContent = 'tap to play';
+      overlay.classList.add('show');
+    }
+  }
+
+  function pauseMusic() {
+    audio.pause();
+    musicBar.classList.remove('playing');
+    toggle.textContent = '▶';
+    toggle.setAttribute('aria-label', 'Play music');
+    status.textContent = 'paused';
+  }
+
+  toggle.addEventListener('click', () => audio.paused ? playMusic() : pauseMusic());
+  document.getElementById('startMusic').addEventListener('click', playMusic);
+
+  setTimeout(() => {
+    autoplayAttempted = true;
+    status.textContent = 'starting music…';
+    playMusic();
+  }, 5000);
+
+  // Poem starts revealing at 10 seconds, then each stanza fades in sequentially.
+  setTimeout(() => {
+    document.getElementById('poem').classList.add('visible');
+    const stanzas = [...document.querySelectorAll('.stanza')];
+    stanzas.forEach((stanza, index) => {
+      setTimeout(() => stanza.classList.add('show'), 900 + index * 2300);
+    });
+    setTimeout(() => document.getElementById('signature').classList.add('show'),
+      900 + stanzas.length * 2300);
+  }, 10000);
+
+  // A user tap can satisfy browser audio restrictions after an autoplay block.
+  document.addEventListener('pointerdown', () => {
+    if (autoplayAttempted && audio.paused && overlay.classList.contains('show')) {
+      playMusic();
+    }
+  }, {once: true});
+})();
+</script>
+</body>
+</html>
